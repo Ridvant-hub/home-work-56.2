@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ДЗ 56 – Асинхронність та Event Loop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="app-header">
+        <div>
+          <h1 class="app-title">ДЗ 56 · Асинхронність та Event Loop</h1>
+          <p class="app-subtitle">
+            Функція приймає колбек, викликає його в кожній асинхронній операції
+            та логує початок / кінець.
+          </p>
+        </div>
+        <span class="badge">callback · timeout · promise</span>
+      </div>
+
+      <div class="controls">
+        <button id="runBtn">
+          ▶ Запустити runAsyncTasks
+        </button>
+        <button id="clearBtn" class="secondary">
+          ✕ Очистити логи
+        </button>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item">
+          <span class="dot dot-main"></span>
+          Головна функція
+        </span>
+        <span class="legend-item">
+          <span class="dot dot-async"></span>
+          Асинхронні операції
+        </span>
+        <span class="legend-item">
+          <span class="dot dot-micro"></span>
+          Мікротаски (Promise)
+        </span>
+        <span class="legend-item">
+          <span class="dot dot-macro"></span>
+          Макротаски (setTimeout)
+        </span>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-panel-header">
+          <span>Логи виконання (черга викликів)</span>
+          <span>Подивись також у DevTools Console</span>
+        </div>
+        <ul id="logList" class="log-list"></ul>
+      </div>
+
+      <p class="hint">
+        Під капотом тут реалізовано ДЗ:
+        <code>runAsyncTasks(callback)</code>, яка:
+        <code>логуює початок і кінець</code>,
+        викликає кілька асинхронних операцій
+        (<code>setTimeout</code>, <code>Promise</code>,
+        <code>asyncOperation</code>) і в кожній з них викликає переданий
+        колбек.
+      </p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

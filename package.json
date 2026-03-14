@@ -1,0 +1,7 @@
+{
+  "name": "home-work-56.1",
+  "version": "1.0.0",
+  "description": "ДЗ 56 – Асинхронність та Event Loop (Node.js)",
+  "type": "module",
+  "main": "main.js"
+}
